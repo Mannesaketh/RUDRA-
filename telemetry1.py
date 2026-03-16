@@ -1,11 +1,15 @@
 from PyQt6.QtWidgets import QWidget, QVBoxLayout, QLabel, QFrame, QHBoxLayout, QPushButton, QSizePolicy, QGridLayout, QTextEdit, QDialog, QScrollArea
 from PyQt6.QtCore import Qt, pyqtSignal, QTimer, QTime
+from csvtab import CSVDialog
+from logtab import LogDialog
+from gps_dialog import GPSDialog
+
 
 # Import LogDialog for Mission Logs functionality and CSVDialog for CSV functionality
 try:
-    from tabs.log_dialog import LogDialog
-    from tabs.csv_dialog import CSVDialog
-    from tabs.gps_dialog import GPSDialog
+    from csvtab import CSVDialog
+    from logtab import LogDialog
+    from gps_dialog import GPSDialog
 except ImportError:
     LogDialog = None
     CSVDialog = None

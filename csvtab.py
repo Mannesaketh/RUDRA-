@@ -1,9 +1,12 @@
-from PyQt6.QtWidgets import QWidget, QVBoxLayout, QPushButton, QFileDialog, QLabel, QTextEdit
+from PyQt6.QtWidgets import QDialog, QVBoxLayout, QPushButton, QFileDialog, QLabel, QTextEdit
 import pandas as pd
 
-class CSVTab(QWidget):
-    def __init__(self):
-        super().__init__()
+class CSVDialog(QDialog):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle("📂 CSV Viewer")
+        self.setMinimumSize(800, 600)
+
         layout = QVBoxLayout()
 
         self.label = QLabel("📂 CSV Viewer")
@@ -14,6 +17,7 @@ class CSVTab(QWidget):
         layout.addWidget(self.load_btn)
 
         self.text_area = QTextEdit()
+        self.text_area.setReadOnly(True)
         layout.addWidget(self.text_area)
 
         self.setLayout(layout)
@@ -22,19 +26,17 @@ class CSVTab(QWidget):
         path, _ = QFileDialog.getOpenFileName(self, "Open CSV", "", "CSV Files (*.csv)")
         if path:
             try:
-                # Try different encodings to handle various file formats
                 encodings = ['utf-8', 'latin-1', 'iso-8859-1', 'cp1252']
                 df = None
-                
                 for encoding in encodings:
                     try:
                         df = pd.read_csv(path, encoding=encoding)
                         break
                     except UnicodeDecodeError:
                         continue
-                
+
                 if df is None:
-                    self.text_area.setText("Error: Could not decode CSV file with any standard encoding")
+                    self.text_area.setText("❌ Could not decode CSV file.")
                 else:
                     self.text_area.setText(df.to_string())
             except Exception as e:

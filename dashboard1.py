@@ -9,9 +9,9 @@ import os
 # --- Make sure these imports are correct and the files exist ---
 from telemetry1 import TelemetryPanel
 from mission_stagebar import MissionStageBar
-from tabs.plottab import PlotTab
-from tabs.csv_dialog import CSVDialog
-from tabs.log_dialog import LogDialog
+from plottab import PlotTab
+from csvtab import CSVTab
+from logtab import LogTab
 from data_logger import DataLogger
 from xbee_dialog import InputSourceDialog, XBeeConnectionDialog
 from utils import safe_pixmap
